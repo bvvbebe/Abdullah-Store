@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><Abdallah-Store></Abdallah-Store> - أجهزة لابتوب بجودة عالية</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f5f5f5;
+      color: #1F3B73;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #1F3B73;
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 36px;
+    }
+
+    header p {
+      font-size: 18px;
+      margin-top: 10px;
+    }
+
+    .navbar {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+      padding: 8px 15px;
+      border-radius: 5px;
+      background-color: #1F3B73;
+      transition: background-color 0.3s;
+    }
+
+    .navbar a:hover {
+      background-color: #00FFC6;
+    }
+
+    .hero {
+      padding: 40px 20px;
+      background-color: white;
+      text-align: center;
+    }
+
+    .hero h2 {
+      color: #1F3B73;
+      font-size: 28px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      margin: 10px 0 20px;
+    }
+
+    .hero a {
+      display: inline-block;
+      background-color: #00FFC6;
+      color: #1F3B73;
+      text-decoration: none;
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 6px;
+      transition: background-color 0.3s ease;
+    }
+
+    .hero a:hover {
+      background-color: #00e6b3;
+    }
+
+    .search-box {
+      text-align: center;
+      margin: 20px;
+    }
+
+    .search-box input {
+      width: 300px;
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .products {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 40px 20px;
+      background-color: #fff;
+    }
+
+    .product-card {
+      background-color: #f9f9f9;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      width: 280px;
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: contain;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      background-color: #fff;
+    }
+
+    .product-card h3 {
+      margin: 10px 0 5px;
+      font-size: 20px;
+    }
+
+    .product-card p {
+      margin: 5px 0 10px;
+      font-size: 16px;
+      color: #333;
+    }
+
+    .quantity-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 10px 0;
+    }
+
+    .quantity-btn {
+      background-color: #1F3B73;
+      color: white;
+      border: none;
+      width: 30px;
+      height: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    .quantity-input {
+      width: 50px;
+      text-align: center;
+      margin: 0 10px;
+      padding: 5px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+
+    .total-price {
+      font-weight: bold;
+      margin: 10px 0;
+      color: #1F3B73;
+    }
+
+    .product-card a {
+      display: inline-block;
+      background-color: #00FFC6;
+      color: #1F3B73;
+      text-decoration: none;
+      padding: 10px 16px;
+      font-size: 15px;
+      border-radius: 6px;
+      transition: background-color 0.3s ease;
+    }
+
+    .product-card a:hover {
+      background-color: #00e6b3;
+    }
+
+    .support-box {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background-color: #1F3B73;
+      color: white;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 16px;
+      z-index: 1000;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    footer {
+      background-color: #1F3B73;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 30px;
+    }
+
+    /* نمط عرض الفروع */
+    .branches-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.7);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .branches-content {
+      background-color: white;
+      padding: 30px;
+      border-radius: 10px;
+      width: 80%;
+      max-width: 500px;
+      text-align: center;
+    }
+
+    .branches-content h3 {
+      color: #1F3B73;
+      margin-top: 0;
+    }
+
+    .branches-list {
+      text-align: right;
+      list-style-type: none;
+      padding: 0;
+    }
+
+    .branches-list li {
+      padding: 8px 0;
+      font-size: 18px;
+    }
+
+    .close-btn {
+      background-color: #1F3B73;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    /* سلة المشتريات */
+    .cart-icon {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background-color: #00FFC6;
+      color: #1F3B73;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      z-index: 1000;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background-color: red;
+      color: white;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 12px;
+    }
+
+    .cart-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.7);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .cart-content {
+      background-color: white;
+      padding: 30px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 800px;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+
+    .cart-content h3 {
+      color: #1F3B73;
+      margin-top: 0;
+      text-align: center;
+    }
+
+    .cart-items {
+      margin: 20px 0;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .cart-item img {
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+    }
+
+    .cart-item-info {
+      flex: 1;
+      padding: 0 15px;
+    }
+
+    .cart-item-price {
+      font-weight: bold;
+      color: #1F3B73;
+    }
+
+    .cart-total {
+      font-size: 20px;
+      font-weight: bold;
+      text-align: center;
+      margin: 20px 0;
+      color: #1F3B73;
+    }
+
+    .cart-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .cart-buttons button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .checkout-btn {
+      background-color: #00FFC6;
+      color: #1F3B73;
+    }
+
+    .clear-cart-btn {
+      background-color: #ff4444;
+      color: white;
+    }
+
+    .continue-shopping-btn {
+      background-color: #1F3B73;
+      color: white;
+    }
+
+    .empty-cart {
+      text-align: center;
+      padding: 20px;
+      color: #666;
+    }
+
+    /* نمط كود الخصم */
+    .discount-section {
+      background-color: #f0f8ff;
+      padding: 20px;
+      margin: 20px auto;
+      border-radius: 10px;
+      text-align: center;
+      max-width: 500px;
+    }
+
+    .discount-input {
+      padding: 10px;
+      width: 200px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      margin-left: 10px;
+    }
+
+    .apply-discount-btn {
+      background-color: #1F3B73;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-right: 10px;
+    }
+
+    .discount-message {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    .discount-success {
+      color: green;
+    }
+
+    .discount-error {
+      color: red;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 28px;
+      }
+
+      .hero h2 {
+        font-size: 22px;
+      }
+
+      .products {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .search-box input {
+        width: 90%;
+      }
+
+      .navbar {
+        gap: 10px;
+      }
+
+      .navbar a {
+        font-size: 16px;
+        padding: 6px 10px;
+      }
+
+      .cart-content {
+        width: 95%;
+        padding: 15px;
+      }
+
+      .cart-item {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .cart-item-info {
+        padding: 10px 0;
+      }
+
+      .discount-input {
+        width: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- أيقونة سلة المشتريات -->
+  <div class="cart-icon" id="cartIcon">
+    🛒
+    <div class="cart-count" id="cartCount">0</div>
+  </div>
+
+  <header>
+    <h1>Abdullah Store {Ahmed Ayman}</h1>
+    <p>استيراد وبيع أجهزة اللابتوب بأسعار منافسة وجودة مضمونة</p>
+  </header>
+
+  <!-- ✅ Navbar -->
+  <div class="navbar">
+    <a href="#">الصفحة الرئيسية</a>
+    <a href="#">عروض اللابتوب</a>
+    <a href="#">قسم الـ PC</a>
+    <a href="#">الاكسسوارات</a>
+    <a href="#" id="branchesBtn">الفروع</a>
+  </div>
+
+  <!-- نافذة عرض الفروع -->
+  <div id="branchesModal" class="branches-modal">
+    <div class="branches-content">
+      <h3>فروع Abdullah Store {Ahmed Ayman}</h3>
+      <p>متاح 3 فروع</p>
+      <ul class="branches-list">
+        <li>الفرع الرئيسي في الفيوم</li>
+        <li>مصر الجديده</li>
+        <li>مدينة نصر</li>
+      </ul>
+      <p>حضرتك حابب تشرفنا في أي فرع؟</p>
+      <button class="close-btn" onclick="closeBranchesModal()">إغلاق</button>
+    </div>
+  </div>
+
+  <!-- قسم كود الخصم -->
+  <div class="discount-section">
+    <h3>كود الخصم</h3>
+    <div>
+      <input type="text" id="discountCode" class="discount-input" placeholder="أدخل كود الخصم">
+      <button class="apply-discount-btn" onclick="applyDiscount()">تطبيق الخصم</button>
+    </div>
+    <div id="discountMessage" class="discount-message"></div>
+  </div>
+
+  <!-- نافذة سلة المشتريات -->
+  <div id="cartModal" class="cart-modal">
+    <div class="cart-content">
+      <h3>سلة المشتريات</h3>
+      <div class="cart-items" id="cartItems">
+        <!-- سيتم إضافة العناصر هنا عبر الجافاسكريبت -->
+      </div>
+      <div class="cart-total" id="cartTotal">
+        الإجمالي: 0 جنيه
+      </div>
+      <div id="discountApplied" style="text-align: center; color: green; margin: 10px 0; display: none;">
+        تم تطبيق خصم <span id="discountPercentage">10</span>% على الطلب
+      </div>
+      <div class="cart-buttons">
+        <button class="checkout-btn" onclick="checkout()">إتمام الشراء</button>
+        <button class="continue-shopping-btn" onclick="closeCartModal()">العودة إلى التسوق</button>
+        <button class="clear-cart-btn" onclick="clearCart()">تفريغ السلة</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="hero">
+    <h2>🔥 أحدث العروض</h2>
+    <p>خصومات حتى 25% على موديلات مختارة لفترة محدودة!</p>
+    <a href="https://wa.me/201125020288?text=مرحبًا،%20أرغب%20في%20معرفة%20العروض%20المتوفرة." target="_blank">اطلب الآن</a>
+  </section>
+
+  <!-- ✅ خانة البحث -->
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="ابحث عن اسم اللابتوب..." onkeyup="searchProducts()">
+  </div>
+
+  <!-- ✅ المنتجات -->
+  <section class="products" id="productList">
+
+    <!-- Hp EliteBook 845 g/ -->
+    <div class="product-card" data-name="Hp EliteBook 845 G8" data-price="13500">
+      <img src="j:\Users\Ahmed\Desktop\845\845 G8.jpg" alt="Hp EliteBook 845 g8" />
+      <h3>Hp EliteBook 845 g/</h3>
+      <p>Ryzen 5pro  5650U / RAM 16GB / SSD 256GB</p>
+      <p>السعر: <span class="price">13500</span> جنيه</p>
+      
+      <div class="quantity-controls">
+        <button class="quantity-btn minus">-</button>
+        <input type="number" class="quantity-input" value="1" min="1">
+        <button class="quantity-btn plus">+</button>
+      </div>
+      
+      <div class="total-price">المجموع: 13500 جنيه</div>
+      <a href="#" class="add-to-cart">أضف إلى السلة</a>
+    </div>
+
+    <!-- HP 435 G8 -->
+    <div class="product-card" data-name="HP 435 G7" data-price="17500">
+      <img src="c:\Users\AHMED\Downloads\435G8.jpg" alt="HP 435 G8" />
+      <h3>HP 435 G8</h3>
+      <p>Ryzen 7 5850U / RAM 16GB / SSD 512GB</p>
+      <p>السعر: <span class="price">17500</span> جنيه</p>
+      
+      <div class="quantity-controls">
+        <button class="quantity-btn minus">-</button>
+        <input type="number" class="quantity-input" value="1" min="1">
+        <button class="quantity-btn plus">+</button>
+      </div>
+      
+      <div class="total-price">المجموع: 17500 جنيه</div>
+      <a href="#" class="add-to-cart">أضف إلى السلة</a>
+    </div>
+
+    <!-- Dell pression 5560 -->
+    <div class="product-card" data-name="Dell pression 5560" data-price="7000">
+      <img src="c:\Users\AHMED\Downloads\5560.png" alt="Dell pression 5560" />
+      <h3>Dell pression 5560</h3>
+      <p>Intel i7-11850H  / RAM 16GB / SSD 512GB</p>
+       <p>كارت الشاشة: Nvidia Quadro T1200 4GB</p>
+      <p>السعر: <span class="price">30000</span> جنيه</p>
+      
+      <div class="quantity-controls">
+        <button class="quantity-btn minus">-</button>
+        <input type="number" class="quantity-input" value="1" min="1">
+        <button class="quantity-btn plus">+</button>
+      </div>
+      
+      <div class="total-price">المجموع: 30000 جنيه</div>
+      <a href="#" class="add-to-cart">أضف إلى السلة</a>
+    </div>
+
+   <!-- ZBook Studio G7 -->
+    <div class="product-card" data-name="ZBook Studio G7" data-price="28000">
+      <img src="c:\Users\AHMED\Downloads\STUDIO.JPG" alt="ZBook Studio G7" />
+      <h3>ZBook Studio G7</h3>
+      <p>Intel i7-10850H / RAM 32GB / SSD 512GB</p>
+     <p>كارت الشاشة: Nvidia Quadro T1000 4GB</p>
+      <p>السعر: <span class="price">28000</span> جنيه</p>
+     
+      
+      <div class="quantity-controls">
+        <button class="quantity-btn minus">-</button>
+        <input type="number" class="quantity-input" value="1" min="1">
+        <button class="quantity-btn plus">+</button>
+      </div>
+      
+      <div class="total-price">المجموع: 28000 جنيه</div>
+      <a href="#" class="add-to-cart">أضف إلى السلة</a>
+    </div>
+
+    <!-- Dell pression 5570 -->
+    <div class="product-card" data-name="Dell pression 5570" data-price="43500">
+      <img src="c:\Users\AHMED\Downloads\5570.jfif" alt="Dell pression 5570" />
+      <h3>Dell pression 5570 </h3>
+      <p>Intel i7-12800H / RAM 16GB ddr5 / SSD 512GB </p>
+     <p>كارت الشاشة: RTX A2000 8GB</p>
+      <p>السعر: <span class="price">43500</span> جنيه</p>
+      
+      
+      <div class="quantity-controls">
+        <button class="quantity-btn minus">-</button>
+        <input type="number" class="quantity-input" value="1" min="1">
+        <button class="quantity-btn plus">+</button>
+      </div>
+      
+      <div class="total-price">المجموع: 43500 جنيه</div>
+      <a href="#" class="add-to-cart">أضف إلى السلة</a>
+    </div>
+
+    <!-- ZBook Fury G8 -->
+    <div class="product-card" data-name="ZBook Fury G8" data-price="35000">
+      <img src="c:\Users\AHMED\Desktop\PROJECT\MG_3906 (1).JPG" alt="ZBook Fury G8" />
+      <h3>ZBook Fury G8</h3>
+      <p>Intel i7 11th Gen / RAM 16GB / SSD 512GB</p>
+      <p>السعر: <span class="price">34000</span> جنيه</p>
+      <p>كارت الشاشة: Nvidia Quadro RTX A2000 4GB</p>
+      
+      <div class="quantity-controls">
+        <button class="quantity-btn minus">-</button>
+        <input type="number" class="quantity-input" value="1" min="1">
+        <button class="quantity-btn plus">+</button>
+      </div>
+      
+      <div class="total-price">المجموع: 35000 جنيه</div>
+      <a href="#" class="add-to-cart">أضف إلى السلة</a>
+    </div>
+
+  </section>
+
+  <!-- ✅ دعم فني ثابت -->
+  <div class="support-box">
+    📞 دعم فني: 01014422056
+  </div>
+
+  <footer>
+    جميع الحقوق محفوظة ©️ 2025 Abdullah Store {Ahmed Ayman}
+  </footer>
+
+  <script>
+    // متغيرات سلة المشتريات
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    let appliedDiscount = null;
+    const discountCodes = {
+      "SAAD10": 10,
+      "SAAD20": 20,
+      "SAAD30": 30,
+      "A10": 10,
+      "M10": 10
+    };
+
+    // عناصر DOM
+    const cartIcon = document.getElementById('cartIcon');
+    const cartModal = document.getElementById('cartModal');
+    const cartItems = document.getElementById('cartItems');
+    const cartTotal = document.getElementById('cartTotal');
+    const cartCount = document.getElementById('cartCount');
+    const discountMessage = document.getElementById('discountMessage');
+
+    // دالة البحث عن المنتجات
+    function searchProducts() {
+      const input = document.getElementById('searchInput');
+      const filter = input.value.toUpperCase();
+      const productList = document.getElementById('productList');
+      const products = productList.getElementsByClassName('product-card');
+
+      for (let i = 0; i < products.length; i++) {
+        const productName = products[i].getAttribute('data-name');
+        if (productName.toUpperCase().indexOf(filter) > -1) {
+          products[i].style.display = "";
+        } else {
+          products[i].style.display = "none";
+        }
+      }
+    }
+
+    // عرض نافذة الفروع
+    const branchesBtn = document.getElementById('branchesBtn');
+    const branchesModal = document.getElementById('branchesModal');
+
+    branchesBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      branchesModal.style.display = 'flex';
+    });
+
+    function closeBranchesModal() {
+      branchesModal.style.display = 'none';
+    }
+
+    // إغلاق النافذة عند النقر خارجها
+    window.addEventListener('click', function(event) {
+      if (event.target === branchesModal) {
+        branchesModal.style.display = 'none';
+      }
+      if (event.target === cartModal) {
+        closeCartModal();
+      }
+    });
+
+    // دالة تحديث السعر الإجمالي
+    function updateTotalPrice(productCard) {
+      const price = parseFloat(productCard.getAttribute('data-price'));
+      const quantity = parseInt(productCard.querySelector('.quantity-input').value);
+      const total = price * quantity;
+      productCard.querySelector('.total-price').textContent = 'المجموع: ' + total + ' جنيه';
+    }
+
+    // إضافة أحداث لأزرار الكمية
+    document.querySelectorAll('.product-card').forEach(card => {
+      const minusBtn = card.querySelector('.minus');
+      const plusBtn = card.querySelector('.plus');
+      const quantityInput = card.querySelector('.quantity-input');
+
+      minusBtn.addEventListener('click', () => {
+        let value = parseInt(quantityInput.value);
+        if (value > 1) {
+          quantityInput.value = value - 1;
+          updateTotalPrice(card);
+        }
+      });
+
+      plusBtn.addEventListener('click', () => {
+        let value = parseInt(quantityInput.value);
+        quantityInput.value = value + 1;
+        updateTotalPrice(card);
+      });
+
+      quantityInput.addEventListener('change', () => {
+        if (quantityInput.value < 1) quantityInput.value = 1;
+        updateTotalPrice(card);
+      });
+    });
+
+    // تحديث الأسعار عند التحميل
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.product-card').forEach(card => {
+        updateTotalPrice(card);
+      });
+      updateCartCount();
+    });
+
+    // سلة المشتريات
+    function addToCart(productCard) {
+      const productName = productCard.getAttribute('data-name');
+      const productPrice = parseFloat(productCard.getAttribute('data-price'));
+      const quantity = parseInt(productCard.querySelector('.quantity-input').value);
+      const productImage = productCard.querySelector('img').src;
+
+      const existingItem = cart.find(item => item.name === productName);
+
+      if (existingItem) {
+        existingItem.quantity += quantity;
+      } else {
+        cart.push({
+          name: productName,
+          price: productPrice,
+          quantity: quantity,
+          image: productImage
+        });
+      }
+
+      localStorage.setItem('cart', JSON.stringify(cart));
+      updateCartCount();
+      showCart();
+    }
+
+    function updateCartCount() {
+      const count = cart.reduce((total, item) => total + item.quantity, 0);
+      cartCount.textContent = count;
+    }
+
+    function showCart() {
+      cartModal.style.display = 'flex';
+      updateCartDisplay();
+    }
+
+    function updateCartDisplay() {
+      cartItems.innerHTML = '';
+      
+      if (cart.length === 0) {
+        cartItems.innerHTML = '<div class="empty-cart">سلة المشتريات فارغة</div>';
+        cartTotal.textContent = 'الإجمالي: 0 جنيه';
+        document.getElementById('discountApplied').style.display = 'none';
+        return;
+      }
+
+      let subtotal = 0;
+
+      cart.forEach((item, index) => {
+        const itemTotal = item.price * item.quantity;
+        subtotal += itemTotal;
+
+        const cartItemElement = document.createElement('div');
+        cartItemElement.className = 'cart-item';
+        cartItemElement.innerHTML = `
+          <img src="${item.image}" alt="${item.name}">
+          <div class="cart-item-info">
+            <h4>${item.name}</h4>
+            <div>الكمية: ${item.quantity}</div>
+          </div>
+          <div class="cart-item-price">${itemTotal} جنيه</div>
+          <button onclick="removeFromCart(${index})">×</button>
+        `;
+        cartItems.appendChild(cartItemElement);
+      });
+
+      if (appliedDiscount) {
+        const discountAmount = subtotal * appliedDiscount / 100;
+        const total = subtotal - discountAmount;
+        
+        cartTotal.textContent = `الإجمالي بعد الخصم: ${total} جنيه`;
+        document.getElementById('discountPercentage').textContent = appliedDiscount;
+        document.getElementById('discountApplied').style.display = 'block';
+      } else {
+        cartTotal.textContent = `الإجمالي: ${subtotal} جنيه`;
+        document.getElementById('discountApplied').style.display = 'none';
+      }
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      updateCartCount();
+      updateCartDisplay();
+    }
+
+    function clearCart() {
+      cart = [];
+      appliedDiscount = null;
+      localStorage.setItem('cart', JSON.stringify(cart));
+      document.getElementById('discountCode').value = '';
+      discountMessage.textContent = '';
+      discountMessage.className = 'discount-message';
+      updateCartCount();
+      updateCartDisplay();
+    }
+
+    function checkout() {
+      if (cart.length === 0) {
+        alert('سلة المشتريات فارغة!');
+        return;
+      }
+
+      let message = 'أريد شراء المنتجات التالية:\n';
+      message += getOrderDetails();
+
+      const whatsappUrl = `https://wa.me/201125020288?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, '_blank');
+    }
+
+    function closeCartModal() {
+      cartModal.style.display = 'none';
+    }
+
+    // دالة تطبيق الخصم
+    function applyDiscount() {
+      const discountCode = document.getElementById('discountCode').value.toUpperCase();
+      
+      if (discountCodes[discountCode]) {
+        appliedDiscount = discountCodes[discountCode];
+        discountMessage.textContent = `تم تطبيق خصم ${appliedDiscount}% بنجاح!`;
+        discountMessage.className = 'discount-message discount-success';
+        
+        // إرسال إشعار لصاحب الموقع
+        sendDiscountNotification(discountCode);
+        
+        // تحديث السلة لعرض الخصم
+        updateCartDisplay();
+      } else {
+        appliedDiscount = null;
+        discountMessage.textContent = 'كود الخصم غير صحيح!';
+        discountMessage.className = 'discount-message discount-error';
+        document.getElementById('discountApplied').style.display = 'none';
+      }
+    }
+
+    // دالة إرسال إشعار الخصم
+    function sendDiscountNotification(discountCode) {
+      const phoneNumber = "201125020288"; // رقم صاحب الموقع
+      const message = `تم استخدام كود الخصم: ${discountCode}\n\nتفاصيل الطلب:\n${getOrderDetails()}`;
+      
+      // طريقة واتساب:
+      const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+      
+      // إنشاء صورة خفية لفتح الرابط (بدون أن يرى العميل)
+      const img = new Image();
+      img.src = whatsappUrl;
+    }
+
+    // دالة للحصول على تفاصيل الطلب
+    function getOrderDetails() {
+      let details = '';
+      cart.forEach(item => {
+        details += `${item.name} - ${item.quantity} × ${item.price} جنيه = ${item.quantity * item.price} جنيه\n`;
+      });
+      
+      if (appliedDiscount) {
+        const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+        const discountAmount = subtotal * appliedDiscount / 100;
+        const total = subtotal - discountAmount;
+        
+        details += `\nالإجمالي قبل الخصم: ${subtotal} جنيه\n`;
+        details += `الخصم: ${appliedDiscount}% (${discountAmount} جنيه)\n`;
+        details += `الإجمالي بعد الخصم: ${total} جنيه`;
+      } else {
+        const total = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+        details += `\nالإجمالي: ${total} جنيه`;
+      }
+      
+      return details;
+    }
+
+    // أحداث سلة المشتريات
+    cartIcon.addEventListener('click', function(e) {
+      e.preventDefault();
+      showCart();
+    });
+
+    // إضافة أحداث لأزرار إضافة إلى السلة
+    document.querySelectorAll('.add-to-cart').forEach(button => {
+      button.addEventListener('click', function(e) {
+        e.preventDefault();
+        const productCard = this.closest('.product-card');
+        addToCart(productCard);
+      });
+    });
+  </script>
+</body>
+</html>
